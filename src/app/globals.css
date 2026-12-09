@@ -178,17 +178,24 @@ body::before {
 }
 
 /*
- * Entrada das telas (componente Entrada, com GSAP): os filhos começam
- * ocultos só quando o script inicial marcou <html class="anima">. Se o
- * JavaScript não rodar a tempo, aparecem sozinhos depois de 1,2s.
+ * Entrada das telas (componente Entrada): os filhos sobem e aparecem em
+ * cascata. Só CSS, então começa na primeira pintura, sem esperar JavaScript.
+ * Curta (0,35s, 40ms entre itens) para não atrasar a leitura.
  */
-html.anima [data-entrada] > * {
-  opacity: 0;
-  animation: revelar 0s 1.2s forwards;
+[data-entrada] > * {
+  /* backwards: aplica o início durante o atraso e não deixa transform depois
+     (um transform parado quebra o desfoque de vidro e a pintura no Chrome) */
+  animation: entrar 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
-@keyframes revelar {
-  to {
-    opacity: 1;
+[data-entrada] > :nth-child(2) { animation-delay: 40ms; }
+[data-entrada] > :nth-child(3) { animation-delay: 80ms; }
+[data-entrada] > :nth-child(4) { animation-delay: 120ms; }
+[data-entrada] > :nth-child(5) { animation-delay: 160ms; }
+[data-entrada] > :nth-child(n + 6) { animation-delay: 200ms; }
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
 }
 

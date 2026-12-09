@@ -41,8 +41,7 @@ export const viewport: Viewport = {
  * Aplica o tema salvo (claro/escuro) antes da primeira pintura, para a
  * tela não piscar no tema errado. Sem escolha salva, segue o sistema.
  */
-const SCRIPT_TEMA = `try{var t=localStorage.getItem("tema");if(t==="claro"||t==="escuro")document.documentElement.dataset.tema=t}catch(e){}
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anima");`;
+const SCRIPT_TEMA = `try{var t=localStorage.getItem("tema");if(t==="claro"||t==="escuro")document.documentElement.dataset.tema=t}catch(e){}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

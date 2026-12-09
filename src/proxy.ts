@@ -31,9 +31,11 @@ export async function proxy(request: NextRequest) {
     },
   );
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // getClaims confere a assinatura do token localmente (chaves assimétricas,
+  // com a chave pública em cache), sem ir ao Supabase a cada página. Com chaves
+  // antigas (HS256) ele mesmo recorre a getUser. Também renova a sessão.
+  const { data } = await supabase.auth.getClaims();
+  const user = data?.claims?.sub ? data.claims : null;
 
   const ehPublica = ROTAS_PUBLICAS.some(
     (rota) =>

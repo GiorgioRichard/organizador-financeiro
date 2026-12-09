@@ -2,30 +2,30 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import gsap from "gsap";
-import Lenis from "lenis";
-import "lenis/dist/lenis.css";
+import type Lenis from "lenis";
 
 /**
- * Rolagem suave com Lenis, movida pelo relógio do GSAP. No toque
- * (celular) o Lenis mantém a rolagem nativa, que já é suave e não briga
- * com o gesto. Desligada quando o sistema pede "reduzir movimento".
- * Ao trocar de tela, volta ao topo sem animação.
+ * Rolagem suave com Lenis, só em computador com mouse ou trackpad.
+ * No celular a rolagem nativa do toque já é suave, então o Lenis nem é
+ * baixado (import dinâmico): menos JavaScript no carregamento.
+ * Desligada quando o sistema pede "reduzir movimento".
  */
 export function Movimento() {
   const lenis = useRef<Lenis | null>(null);
   const caminho = usePathname();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const instancia = new Lenis({ autoRaf: false, lerp: 0.11 });
-    lenis.current = instancia;
-    const quadro = (tempo: number) => instancia.raf(tempo * 1000);
-    gsap.ticker.add(quadro);
-    gsap.ticker.lagSmoothing(0);
+    const comMouse = window.matchMedia("(pointer: fine)").matches;
+    const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!comMouse || reduzir) return;
+    let ativo = true;
+    import("lenis").then(({ default: Lenis }) => {
+      if (!ativo) return;
+      lenis.current = new Lenis({ autoRaf: true, lerp: 0.11 });
+    });
     return () => {
-      gsap.ticker.remove(quadro);
-      instancia.destroy();
+      ativo = false;
+      lenis.current?.destroy();
       lenis.current = null;
     };
   }, []);

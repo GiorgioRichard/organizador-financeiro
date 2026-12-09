@@ -83,7 +83,10 @@ npm test    # testes de money.ts e datas.ts (node --test, sem dependências)
 - Agenda: calendário do mês com receitas, despesas e vencimentos; lançar direto num dia.
 - Cadastro com nome, confirmação de senha e botão para mostrar a senha.
 - Tema claro/escuro (segue o sistema ou a escolha no menu do avatar).
-- Animações de entrada (GSAP) e rolagem suave (Lenis), desligadas com "reduzir movimento".
+- Animações de entrada em CSS (começam na primeira pintura, sem esperar JavaScript) e rolagem
+  suave com Lenis só em computador com mouse; tudo desligado com "reduzir movimento".
+- Desempenho: funções da Vercel em São Paulo (`vercel.json`, ao lado do banco) e sessão
+  conferida localmente com `getClaims`, sem uma ida ao Supabase por tela.
 - Recorrentes mensais (aluguel, salário) e anuais (IPTU, IPVA), com "Pagar"/"Receber".
 - Editar lançamentos e contas; formulários mantêm o que foi digitado quando há erro.
 - Orçamento por categoria (o limite vale do mês escolhido em diante) e resumo de gastos e receitas.
