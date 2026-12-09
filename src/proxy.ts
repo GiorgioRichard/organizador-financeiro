@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
-const ROTAS_PUBLICAS = ["/login", "/auth", "/offline"];
+const ROTAS_PUBLICAS = ["/login", "/auth", "/offline", "/api/manter-ativo"];
 
 /**
  * Renova a sessão do Supabase em cada requisição e protege as rotas privadas.
